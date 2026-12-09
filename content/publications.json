@@ -25,8 +25,8 @@
           "links": [
             {
               "label": "Poster",
-              "url": "./assets/posters/jurix-2026-poster.jpg",
-              "preview": "./assets/posters/jurix-2026-poster.jpg"
+              "url": "./assets/posters/jurix-2026-poster.png",
+              "preview": "./assets/posters/jurix-2026-poster-preview.jpg"
             },
             {
               "label": "GitHub",
