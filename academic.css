@@ -582,6 +582,19 @@ nav {
   display: inline-block;
 }
 
+.pub-meta .credential-link-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.pub-meta .credential-preview {
+  bottom: auto;
+  top: calc(100% + 12px);
+  width: min(520px, calc((100vh - 150px) * 0.707), calc(100vw - 48px));
+  transform: translate(-50%, -8px) scale(.985);
+  transform-origin: top center;
+}
+
 .credential-preview {
   position: absolute;
   z-index: 40;

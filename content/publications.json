@@ -15,9 +15,19 @@
           "venue": "JURIX 2026",
           "venueType": "conference",
           "authorRoles": ["sole"],
-          "status": ["Accepted | Poster"],
+          "status": [
+            {
+              "label": "Published",
+              "url": "https://ebooks.iospress.nl/volumearticle/82509"
+            }
+          ],
           "recognition": [],
           "links": [
+            {
+              "label": "Poster",
+              "url": "./assets/posters/jurix-2026-poster.jpg",
+              "preview": "./assets/posters/jurix-2026-poster.jpg"
+            },
             {
               "label": "GitHub",
               "url": "https://github.com/Xukye/reviewed-field-coupling-audit"
@@ -25,7 +35,7 @@
           ]
         },
         {
-          "period": "2026.10",
+          "period": "2026.08-2026.10",
           "title": "Dual Authority in Legal AI: The Law as the Target, Judgments as the Ground Truth",
           "venue": "FAccT 2027",
           "venueType": "conference",
@@ -59,21 +69,17 @@
           ]
         },
         {
-          "period": "2026.08",
-          "title": "How Would the Mayor’s Child Usually Address the Mayor? Informative Non-Commitment in LLM Gender-Bias Evaluation",
-          "venue": "AAAI 2027 · AI Alignment Track",
+          "period": "2026.11",
+          "title": "When the Defendant Built the LLM: Corporate Loyalty and Shared Name Effects in Legal Liability Estimates",
+          "venue": "WebSci 2027",
           "venueType": "conference",
           "authorRoles": ["sole"],
-          "status": ["Under Review"],
+          "status": ["Submitted"],
           "recognition": [],
           "links": [
             {
               "label": "Preprint",
-              "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7653341"
-            },
-            {
-              "label": "GitHub",
-              "url": "https://github.com/Xukye/inc-gender-bias-evaluation"
+              "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7758442"
             }
           ]
         }

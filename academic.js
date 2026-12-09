@@ -86,13 +86,19 @@
       ${entry.venue ? `<span class="publication-venue venue-${venueType}">${escapeHtml(entry.venue)}</span>` : ""}
       ${presentations.map((item) => `<span class="publication-venue venue-conference">${escapeHtml(item)}</span>`).join("")}
       ${statuses.map((status) => {
-        const raw = String(status || "").trim();
+        const isObj = status && typeof status === "object";
+        const raw = String(isObj ? status.label : status || "").trim();
+        const url = isObj ? status.url : "";
         const isAccepted = /accepted/i.test(raw);
+        const isPublished = /published/i.test(raw);
         const isReview = /review|submitted/i.test(raw);
         const text = isAccepted ? raw.replace(/^🎉\s*/, "") : raw;
         const icon = isAccepted ? `<span class="status-emoji" aria-hidden="true">🎉</span>` : "";
-        const statusType = isAccepted ? "status-accepted" : (isReview ? "status-under-review" : "status-default");
+        const statusType = (isAccepted || isPublished) ? "status-accepted" : (isReview ? "status-under-review" : "status-default");
         const endsWithD = /d$/i.test(text) ? " ends-with-d" : "";
+        if (url) {
+          return `<a class="publication-status ${statusType}${endsWithD}" href="${escapeHtml(safeHref(url))}" target="_blank" rel="noreferrer">${icon}${escapeHtml(text)}</a>`;
+        }
         return `<span class="publication-status ${statusType}${endsWithD}">${icon}${escapeHtml(text)}</span>`;
       }).join("")}
       ${authorRoles.filter((role) => authorRoleLabels[role]).map((role) => `<span class="author-role author-${role}">${authorRoleLabels[role]}</span>`).join("")}
@@ -116,7 +122,10 @@
       } else if (!/^preprint$/i.test(String(link.label).trim())) {
         icon = `<span aria-hidden="true">${icons[kind]}</span>`;
       }
-      return `<a class="link-${kind}" href="${escapeHtml(safeHref(link.url))}" target="_blank" rel="noreferrer">${icon}${escapeHtml(link.label)}</a>`;
+      const anchor = `<a class="link-${kind}" href="${escapeHtml(safeHref(link.url))}" target="_blank" rel="noreferrer">${icon}${escapeHtml(link.label)}</a>`;
+      if (!link.preview) return anchor;
+      const preview = `<span class="credential-preview" aria-hidden="true"><img src="${escapeHtml(link.preview)}" alt="" loading="lazy" decoding="async"></span>`;
+      return `<span class="credential-link-wrap">${anchor}${preview}</span>`;
     }).join("");
   }
 
@@ -277,7 +286,7 @@
       const awardItems = (qualifications?.items || []).filter((item) => /award|scholarship|prize|honou?r|recognition/i.test(`${item.title} ${item.detail}`));
       const qualificationSection = { id: "qualifications", title: "Qualifications", type: "list", items: qualificationItems };
       const awardSection = { id: "awards", title: "Awards", type: "list", items: awardItems };
-      const combinedWorkEntries = pageById.publications.sections.flatMap((section) => section.entries || []);
+      const combinedWorkEntries = pageById.publications.sections.flatMap((section) => section.entries || []).filter((entry) => !entry.hidden);
       const publicationSections = [{
         id: "publications-and-projects",
         title: "Publications & Projects",
