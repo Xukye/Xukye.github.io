@@ -25,7 +25,7 @@
           "links": [
             {
               "label": "Poster",
-              "url": "./assets/posters/jurix-2026-poster.png",
+              "url": "https://github.com/Xukye/reviewed-field-coupling-audit/blob/main/poster/JURIX2026_poster.png",
               "preview": "./assets/posters/jurix-2026-poster-preview.jpg"
             },
             {
