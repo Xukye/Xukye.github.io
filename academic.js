@@ -120,10 +120,10 @@
     return links.map((link) => {
       const kind = linkKind(link.label);
       let icon = "";
-      if (/github/i.test(link.label) || /github\.com/i.test(link.url)) {
-        icon = GITHUB_SVG;
-      } else if (/poster/i.test(link.label)) {
+      if (/poster/i.test(link.label)) {
         icon = POSTER_SVG;
+      } else if (/github/i.test(link.label) || /github\.com/i.test(link.url)) {
+        icon = GITHUB_SVG;
       } else if (kind === "paper") {
         icon = PAPER_SVG;
       } else {
